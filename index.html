@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equality Health Content Ecosystem</title>
+<style>
+:root{--font-sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;--bg:#fff;--bg2:#f9f9f8;--tx1:#1a1a1a;--tx2:#666;--tx3:#999;--bdr:rgba(0,0,0,0.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--tx1);padding:24px}
+.eco{max-width:760px;margin:0 auto;position:relative;display:flex;gap:16px}
+.main{flex:1;min-width:0}
+.panel{width:220px;flex-shrink:0;border-left:2px solid #00788E;padding:12px 14px;border-radius:0 12px 12px 0;background:var(--bg2);opacity:0;transform:translateX(10px);transition:all .25s;pointer-events:none;align-self:flex-start;position:sticky;top:24px}
+.panel.show{opacity:1;transform:translateX(0);pointer-events:auto}
+.panel-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.panel-title{font-size:14px;font-weight:600;color:#004F5B;margin-bottom:4px}
+.panel-type{font-size:11px;font-weight:500;border-radius:10px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+.ptype-lf{background:#E1F5EE;color:#004F5B}
+.ptype-p{background:#F3F3F2;color:#004F5B}
+.ptype-aud{background:rgba(0,120,142,0.1);color:#00788E}
+.panel-desc{font-size:12px;color:var(--tx2);line-height:1.5;margin-bottom:10px}
+.panel-meta{font-size:11px;color:var(--tx3);line-height:1.6}
+.panel-meta strong{color:var(--tx2);font-weight:500}
+.layer{margin-bottom:0;position:relative;z-index:2}
+.layer-label{font-size:11px;font-weight:500;color:#00788E;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;padding-left:4px}
+.row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:5px}
+.pill{padding:6px 13px;border-radius:14px;font-size:11px;cursor:pointer;transition:all .15s;border:1px solid transparent;opacity:0.82;white-space:nowrap;user-select:none}
+.pill:hover{opacity:1;transform:scale(1.03)}
+.pill.active{opacity:1;transform:scale(1.05)}
+.pill.dimmed{opacity:0.2;transform:scale(1)}
+.goal{border-color:#DC440A;color:#DC440A;background:transparent}
+.goal.active{background:rgba(220,68,10,0.14);border-width:2px}
+.hub{padding:10px 26px;border-radius:22px;font-size:14px;font-weight:500;background:#DC440A;color:#fff;cursor:default}
+.engine{font-weight:500;font-size:12px}
+.eng-lf{background:#E1F5EE;color:#004F5B;border-color:#00B0BE}
+.eng-lf.active{background:#00B0BE;color:#fff;border-width:2px}
+.eng-p{background:#F3F3F2;color:#004F5B;border-color:#D7DAD4}
+.eng-p.active{background:#004F5B;color:#fff;border-width:2px}
+.atom-lf{background:#E1F5EE;color:#004F5B;border-color:#00B0BE}
+.atom-lf.active{background:#00788E;color:#fff;border-color:#004F5B}
+.atom-p{background:#F3F3F2;color:#004F5B;border-color:#D7DAD4}
+.atom-p.active{background:#004F5B;color:#F3F3F2;border-color:#004F5B}
+.aud{background:transparent;color:#004F5B;border-color:#00788E}
+.aud.active{background:#00788E;color:#fff;border-width:2px}
+.dept{background:#F3F3F2;color:#004F5B;border-color:#D7DAD4}
+.dept.active{background:#004F5B;color:#F3F3F2;border-color:#004F5B}
+.flow{text-align:center;font-size:11px;color:#D7DAD4;opacity:0.6;margin:2px 0;letter-spacing:5px}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:10px;color:var(--tx3);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:3px}
+.legend .d{width:7px;height:7px;border-radius:50%}
+.divider{height:1px;background:#D7DAD4;margin:8px 20px;opacity:0.4}
+#lsvg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stat-bar{margin-top:8px;padding:8px 12px;border-radius:8px;background:#F3F3F2;font-size:11px;color:#004F5B;text-align:center;min-height:28px;transition:all .2s}
+.stat-bar strong{color:#DC440A;font-weight:500}
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+.header{text-align:center;margin-bottom:24px}
+.header h1{font-family:'Open Sans',var(--font-sans);font-size:28px;font-weight:600;color:#004F5B;margin-bottom:6px;letter-spacing:-0.3px}
+.header p{font-family:'Open Sans',var(--font-sans);font-size:12px;color:var(--tx3);font-weight:400}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Content Atomization Ecosystem</h1>
+<p>Equality Health Marketing &middot; Powered by the Marketing Hub</p>
+</div>
+<div class="eco">
+<div class="main" id="eco">
+<svg id="lsvg"></svg>
+<div class="layer"><div class="layer-label">Strategic goals</div>
+<div class="row">
+<div class="pill goal" data-id="quality" onclick="toggle('goal','quality')">Improve quality</div>
+<div class="pill goal" data-id="costsavings" onclick="toggle('goal','costsavings')">Health cost savings</div>
+<div class="pill goal" data-id="provnetwork" onclick="toggle('goal','provnetwork')">Grow provider network</div>
+<div class="pill goal" data-id="commercial" onclick="toggle('goal','commercial')">Grow commercial partners</div>
+<div class="pill goal" data-id="alignment" onclick="toggle('goal','alignment')">Plan-provider alignment</div>
+<div class="pill goal" data-id="membereng" onclick="toggle('goal','membereng')">Member engagement</div>
+<div class="pill goal" data-id="proveng" onclick="toggle('goal','proveng')">Provider engagement</div>
+<div class="pill goal" data-id="outcomes" onclick="toggle('goal','outcomes')">Member health outcomes</div>
+</div></div>
+<div class="flow">&#9662; &#9662; &#9662;</div>
+<div class="layer"><div class="layer-label">Content engine (source data)</div>
+<div class="row"><div class="hub">Content calendar</div></div>
+<div style="text-align:center;font-size:10px;color:#D7DAD4;opacity:0.5;margin:2px 0">&#9662; &#9662;</div>
+<div class="row">
+<div class="pill engine eng-lf" data-id="longform" onclick="toggle('engine','longform')">Long-form content</div>
+<div class="pill engine eng-p" data-id="pulse" onclick="toggle('engine','pulse')">VBC Pulse</div>
+</div></div>
+<div class="flow">&#9662; &#9662; &#9662; &#9662;</div>
+<div class="layer"><div class="layer-label">Content atoms (what marketing produces)</div>
+<div class="row">
+<div class="pill atom-lf" data-id="blog" onclick="toggle('atom','blog')">Blog posts (SEO)</div>
+<div class="pill atom-lf" data-id="vbcvoice" onclick="toggle('atom','vbcvoice')">VBC Voice</div>
+<div class="pill atom-lf" data-id="social" onclick="toggle('atom','social')">Social media</div>
+<div class="pill atom-lf" data-id="ppa" onclick="toggle('atom','ppa')">PPA training decks</div>
+<div class="pill atom-lf" data-id="qualguide" onclick="toggle('atom','qualguide')">Quality guides</div>
+<div class="pill atom-lf" data-id="pathways" onclick="toggle('atom','pathways')">Pathways to Better</div>
+<div class="pill atom-lf" data-id="memberonep" onclick="toggle('atom','memberonep')">Member one-pagers</div>
+<div class="pill atom-lf" data-id="whitepaper" onclick="toggle('atom','whitepaper')">White papers</div>
+</div>
+<div class="row">
+<div class="pill atom-p" data-id="membertp" onclick="toggle('atom','membertp')">Member talking points</div>
+<div class="pill atom-p" data-id="podcast" onclick="toggle('atom','podcast')">VBC Pulse podcast</div>
+<div class="pill atom-p" data-id="ideabank" onclick="toggle('atom','ideabank')">Idea bank</div>
+<div class="pill atom-p" data-id="abstracts" onclick="toggle('atom','abstracts')">Speaking abstracts</div>
+<div class="pill atom-p" data-id="moments" onclick="toggle('atom','moments')">Member moments</div>
+<div class="pill atom-p" data-id="ceoemail" onclick="toggle('atom','ceoemail')">CEO email (WOMM)</div>
+</div></div>
+<div class="flow">&#9662; &#9662; &#9662; &#9662; &#9662;</div>
+<div class="layer"><div class="layer-label">Growth audiences</div>
+<div class="row">
+<div class="pill aud" data-id="a_providers" onclick="toggle('aud','a_providers')">Providers</div>
+<div class="pill aud" data-id="a_plans" onclick="toggle('aud','a_plans')">Plans</div>
+<div class="pill aud" data-id="a_members" onclick="toggle('aud','a_members')">Members</div>
+<div class="pill aud" data-id="a_employees" onclick="toggle('aud','a_employees')">Employees</div>
+<div class="pill aud" data-id="a_leaders" onclick="toggle('aud','a_leaders')">Leaders</div>
+</div></div>
+<div class="flow">&#9662; &#9662; &#9662; &#9662; &#9662; &#9662;</div>
+<div class="layer"><div class="layer-label">Departments</div>
+<div class="row">
+<div class="pill dept" data-id="d_mktg" onclick="toggle('dept','d_mktg')">Marketing</div>
+<div class="pill dept" data-id="d_mam" onclick="toggle('dept','d_mam')">Markets &amp; PAM</div>
+<div class="pill dept" data-id="d_comm" onclick="toggle('dept','d_comm')">Commercial</div>
+<div class="pill dept" data-id="d_clin" onclick="toggle('dept','d_clin')">Clinical Ops</div>
+<div class="pill dept" data-id="d_net" onclick="toggle('dept','d_net')">Network Ops</div>
+<div class="pill dept" data-id="d_qual" onclick="toggle('dept','d_qual')">Quality Ops</div>
+<div class="pill dept" data-id="d_mo" onclick="toggle('dept','d_mo')">Member Outreach</div>
+<div class="pill dept" data-id="d_fin" onclick="toggle('dept','d_fin')">Finance</div>
+<div class="pill dept" data-id="d_it" onclick="toggle('dept','d_it')">IT &amp; Ops</div>
+<div class="pill dept" data-id="d_prod" onclick="toggle('dept','d_prod')">Product</div>
+<div class="pill dept" data-id="d_pc" onclick="toggle('dept','d_pc')">People &amp; Culture</div>
+</div></div>
+<div class="stat-bar" id="stat">Click any node to trace connections and see details</div>
+<div class="divider"></div>
+<div class="legend">
+<span><span class="d" style="background:#DC440A"></span>Strategic</span>
+<span><span class="d" style="background:#00788E"></span>External</span>
+<span><span class="d" style="background:#004F5B"></span>Internal</span>
+<span><span class="d" style="background:#00B0BE"></span>Audience</span>
+</div>
+</div>
+<div class="panel" id="panel">
+<div class="panel-icon" id="p-icon"></div>
+<div class="panel-title" id="p-title"></div>
+<div class="panel-type" id="p-type"></div>
+<div class="panel-desc" id="p-desc"></div>
+<div class="panel-meta" id="p-meta"></div>
+</div>
+</div>
+<script>
+var A={
+blog:{e:'longform',g:['quality','provnetwork','proveng','alignment','outcomes'],au:['a_providers','a_plans','a_employees'],d:['d_mktg','d_mam','d_clin','d_qual','d_net','d_mo'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>',bg:'#E1F5EE',title:'Website blog posts (SEO)',desc:'SEO-optimized long-form articles anchoring the external content pipeline. Each blog becomes the source of truth for derivative content across the ecosystem.'},
+vbcvoice:{e:'longform',g:['quality','costsavings','alignment','proveng'],au:['a_providers','a_plans','a_employees'],d:['d_mktg','d_mam','d_clin','d_qual','d_net','d_prod'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/><circle cx="17" cy="16" r="2"/></svg>',bg:'#E1F5EE',title:'The VBC Voice \u2014 Provider newsletter',desc:'Monthly provider-facing newsletter delivering quality updates, ECIP insights, and practice optimization tips directly to the network. The collegial voice of EH in the inbox.'},
+social:{e:'longform',g:['provnetwork','commercial','membereng','proveng'],au:['a_providers','a_plans','a_members','a_leaders'],d:['d_mktg','d_mam','d_comm'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6z"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',bg:'#E1F5EE',title:'Social media',desc:'LinkedIn-focused content derived from blog posts and brand moments. Bold hooks, spirited tone, visual graphics produced through the Canva Social pipeline.'},
+ppa:{e:'longform',g:['quality','costsavings','alignment','proveng'],au:['a_providers'],d:['d_mktg','d_mam','d_clin','d_qual','d_net','d_prod'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',bg:'#E1F5EE',title:'PPA training decks',desc:'Presentation materials for Practice Performance Advisors to use during in-practice coaching. Translates clinical and quality content into actionable provider workflows.'},
+qualguide:{e:'longform',g:['quality','costsavings','outcomes'],au:['a_providers'],d:['d_mktg','d_clin','d_qual'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',bg:'#E1F5EE',title:'Quality guides (one-pagers)',desc:'One-page reference documents for specific HEDIS measures and quality initiatives. Designed for clinical teams and providers to reference during care delivery.'},
+pathways:{e:'longform',g:['quality','outcomes','proveng'],au:['a_providers'],d:['d_mktg','d_clin','d_qual','d_mam','d_prod'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>',bg:'#E1F5EE',title:'Pathways to Better (one-pagers)',desc:'One-pagers mapping clinical improvement pathways for specific conditions or measures. Shows providers the step-by-step journey from current state to quality targets.'},
+memberonep:{e:'longform',g:['membereng','outcomes','quality'],au:['a_members'],d:['d_mktg','d_mo','d_clin'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',bg:'#E1F5EE',title:'Member one-pagers',desc:'Plain-language materials for members explaining care plans, benefits, and health goals. Written at 6th-grade reading level with warmth and cultural sensitivity.'},
+whitepaper:{e:'longform',g:['quality','costsavings','commercial','outcomes'],au:['a_plans','a_providers','a_leaders'],d:['d_mktg','d_clin','d_qual','d_fin'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',bg:'#E1F5EE',title:'White papers & thought leadership',desc:'Data-rich thought leadership for payer and executive audiences. Positions EH as the authority on Medicaid VBC with proof points, research, and industry analysis.'},
+membertp:{e:'pulse',g:['membereng','outcomes','costsavings','quality'],au:['a_members','a_providers'],d:['d_mktg','d_mo','d_clin','d_mam'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>',bg:'#F3F3F2',title:'Member talking points',desc:'Internal scripts and conversation guides for Care Specialists and CHWs conducting member outreach. Ensures consistent, culturally competent messaging across all D2M contacts.'},
+podcast:{e:'pulse',g:['quality','alignment','provnetwork','commercial'],au:['a_employees','a_leaders'],d:['d_mktg','d_mam','d_comm','d_clin','d_net','d_qual','d_mo','d_fin','d_it','d_prod','d_pc'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',bg:'#F3F3F2',title:'The VBC Pulse podcast',desc:'AI-narrated bi-weekly podcast edition of the VBC Pulse intelligence brief. Deeper analysis with EH proof points and competitive positioning. Distributed to all departments.'},
+ideabank:{e:'pulse',g:['quality','costsavings','provnetwork','commercial','alignment','membereng','proveng','outcomes'],au:['a_employees'],d:['d_mktg'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><circle cx="12" cy="12" r="6"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>',bg:'#F3F3F2',title:'Idea bank',desc:'Rolling repository of overflow news, content angles, and research from VBC Pulse. Feeds future blog topics and content calendar planning. The recycling loop of the ecosystem.'},
+abstracts:{e:'pulse',g:['provnetwork','commercial','alignment'],au:['a_providers','a_plans','a_leaders'],d:['d_mktg','d_comm','d_mam'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',bg:'#F3F3F2',title:'Content & speaking abstracts',desc:'Formatted abstracts for conference submissions, speaking proposals, and RFP responses. Packages EH story and proof points for external stage opportunities.'},
+moments:{e:'pulse',g:['membereng','outcomes','proveng'],au:['a_members','a_employees'],d:['d_mktg','d_mo','d_clin','d_pc'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',bg:'#F3F3F2',title:'Member moments',desc:'Real stories from the Mission Moments database showcasing how EH teams created exceptional member experiences. Humanizes the data and rallies the organization around mission.'},
+ceoemail:{e:'pulse',g:['alignment','provnetwork','commercial','proveng'],au:['a_employees','a_leaders'],d:['d_mktg','d_mam','d_comm','d_clin','d_net','d_qual','d_mo','d_fin','d_it','d_prod','d_pc'],icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#004F5B" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',bg:'#F3F3F2',title:'Ananya "WOMM" \u2014 CEO email',desc:'Word of Mouth Marketing emails from the CEO to all employees and leadership. Aligns the organization around strategic priorities, competitive positioning, and mission moments.'}
+};
+var AUDATA={
+a_providers:{icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00788E" stroke-width="1.5"><path d="M3 21h18M9 21V8l-4 3V21M20 21V3l-6 4v14"/><line x1="14" y1="9" x2="14" y2="9.01"/><line x1="18" y1="9" x2="18" y2="9.01"/><line x1="14" y1="13" x2="14" y2="13.01"/><line x1="18" y1="13" x2="18" y2="13.01"/></svg>',bg:'rgba(0,120,142,0.1)',title:'Providers',type:'Growth audience',desc:'Primary care practices, physicians, NPs, and practice staff in the EH network. The frontline of value-based care delivery.'},
+a_plans:{icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00788E" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',bg:'rgba(0,120,142,0.1)',title:'Plans',type:'Growth audience',desc:'Health plan partners, MCO leadership, and payer decision-makers. The partners who fund and measure VBC performance.'},
+a_members:{icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00788E" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',bg:'rgba(0,120,142,0.1)',title:'Members',type:'Growth audience',desc:'Medicaid beneficiaries and patients served by EH-affiliated providers. The people at the center of everything we do.'},
+a_employees:{icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00788E" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',bg:'rgba(0,120,142,0.1)',title:'Employees',type:'Growth audience',desc:'EH associates across all departments and markets. Top Quartile engagement per Entromy Voice of Employee survey (2025).'},
+a_leaders:{icon:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00788E" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',bg:'rgba(0,120,142,0.1)',title:'Leaders',type:'Growth audience',desc:'EH department leaders and executives, C-suite, and board. The strategic decision-makers who set direction and allocate resources.'}
+};
+var AUNAMES={a_providers:'Providers',a_plans:'Plans',a_members:'Members',a_employees:'Employees',a_leaders:'Leaders'};
+var GNAMES={quality:'Improve quality',costsavings:'Cost savings',provnetwork:'Grow providers',commercial:'Grow commercial',alignment:'Plan-provider alignment',membereng:'Member engagement',proveng:'Provider engagement',outcomes:'Health outcomes'};
+var REV={goal:{},aud:{},dept:{},engine:{}};
+Object.entries(A).forEach(function(e){var a=e[0],c=e[1];c.g.forEach(function(g){if(!REV.goal[g])REV.goal[g]=[];REV.goal[g].push(a)});c.au.forEach(function(u){if(!REV.aud[u])REV.aud[u]=[];REV.aud[u].push(a)});c.d.forEach(function(d){if(!REV.dept[d])REV.dept[d]=[];REV.dept[d].push(a)});if(!REV.engine[c.e])REV.engine[c.e]=[];REV.engine[c.e].push(a)});
+var svg=document.getElementById('lsvg'),eco=document.getElementById('eco'),stat=document.getElementById('stat'),panel=document.getElementById('panel');
+var cur=null;
+function gc(el){var r=el.getBoundingClientRect(),p=eco.getBoundingClientRect();return{x:r.left+r.width/2-p.left,y:r.top+r.height/2-p.top}}
+function dl(f,t,c,o){var a=gc(f),b=gc(t);var l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('stroke',c);l.setAttribute('stroke-width','1');l.setAttribute('opacity',o||'0.15');l.setAttribute('stroke-linecap','round');svg.appendChild(l)}
+function clear(){svg.innerHTML='';document.querySelectorAll('.pill').forEach(function(e){e.classList.remove('active','dimmed')});cur=null;stat.innerHTML='Click any node to trace connections and see details';panel.classList.remove('show')}
+function dimAll(){document.querySelectorAll('.pill:not(.hub)').forEach(function(e){e.classList.add('dimmed')})}
+function light(sel){document.querySelectorAll(sel).forEach(function(e){e.classList.remove('dimmed');e.classList.add('active')})}
+function rsz(){svg.setAttribute('width',eco.offsetWidth);svg.setAttribute('height',eco.offsetHeight)}
+function showAtomPanel(id){var c=A[id];if(!c){panel.classList.remove('show');return}document.getElementById('p-icon').innerHTML=c.icon;document.getElementById('p-icon').style.background=c.bg;document.getElementById('p-title').textContent=c.title;var pt=document.getElementById('p-type');pt.textContent=c.e==='longform'?'Long-form content':'VBC Pulse';pt.className='panel-type '+(c.e==='longform'?'ptype-lf':'ptype-p');document.getElementById('p-desc').textContent=c.desc;document.getElementById('p-meta').innerHTML='<strong>Audiences:</strong> '+c.au.map(function(a){return AUNAMES[a]||a}).join(', ')+'<br><strong>Goals:</strong> '+c.g.map(function(g){return GNAMES[g]||g}).join(', ');panel.classList.add('show')}
+function showAudPanel(id){var c=AUDATA[id];if(!c){panel.classList.remove('show');return}document.getElementById('p-icon').innerHTML=c.icon;document.getElementById('p-icon').style.background=c.bg;document.getElementById('p-title').textContent=c.title;var pt=document.getElementById('p-type');pt.textContent=c.type;pt.className='panel-type ptype-aud';document.getElementById('p-desc').textContent=c.desc;var atoms=REV.aud[id]||[];document.getElementById('p-meta').innerHTML='<strong>Content reaching this audience:</strong><br>'+atoms.map(function(a){return A[a].title}).join(', ');panel.classList.add('show')}
+function toggle(type,id){if(cur===type+'-'+id){clear();return}clear();cur=type+'-'+id;rsz();dimAll();var atoms=[];if(type==='atom'){atoms=[id];showAtomPanel(id)}else if(type==='aud'){atoms=REV.aud[id]||[];showAudPanel(id)}else if(type==='engine'){atoms=REV.engine[id]||[];panel.classList.remove('show')}else if(type==='goal'){atoms=REV.goal[id]||[];panel.classList.remove('show')}else if(type==='dept'){atoms=REV.dept[id]||[];panel.classList.remove('show')}light('[data-id="'+id+'"]');var engines=new Set(),goals=new Set(),auds=new Set(),depts=new Set();atoms.forEach(function(a){var c=A[a];if(!c)return;var ae=document.querySelector('[data-id="'+a+'"]');ae.classList.remove('dimmed');ae.classList.add('active');engines.add(c.e);if(type==='goal'){goals.add(id)}else if(type==='aud'){c.g.forEach(function(g){goals.add(g)});auds.add(id)}else if(type==='dept'){c.g.forEach(function(g){goals.add(g)});c.au.forEach(function(u){auds.add(u)});depts.add(id)}else if(type==='engine'){c.g.forEach(function(g){goals.add(g)});c.au.forEach(function(u){auds.add(u)});c.d.forEach(function(d){depts.add(d)})}else{c.g.forEach(function(g){goals.add(g)});c.au.forEach(function(u){auds.add(u)});c.d.forEach(function(d){depts.add(d)})}var col=c.e==='longform'?'#00788E':'#004F5B';if(type==='goal'){var ge=document.querySelector('[data-id="'+id+'"]');if(ge)dl(ge,ae,'#DC440A','0.12')}else{c.g.forEach(function(g){var ge=document.querySelector('[data-id="'+g+'"]');if(ge)dl(ge,ae,'#DC440A','0.12')})}if(type==='aud'){var ue=document.querySelector('[data-id="'+id+'"]');if(ue)dl(ae,ue,col,'0.15')}else{c.au.forEach(function(u){var ue=document.querySelector('[data-id="'+u+'"]');if(ue)dl(ae,ue,col,'0.15')})}if(type==='dept'){var de=document.querySelector('[data-id="'+id+'"]');if(de){if(type==='aud'){dl(document.querySelector('[data-id="'+id+'"]'),de,'#D7DAD4','0.1')}else{c.au.forEach(function(u){var ue=document.querySelector('[data-id="'+u+'"]');if(ue)dl(ue,de,'#D7DAD4','0.1')})}}}else{c.d.forEach(function(d){var de=document.querySelector('[data-id="'+d+'"]');if(de){if(type==='aud'){dl(document.querySelector('[data-id="'+id+'"]'),de,'#D7DAD4','0.1')}else{c.au.forEach(function(u){var ue=document.querySelector('[data-id="'+u+'"]');if(ue)dl(ue,de,'#D7DAD4','0.1')})}}})}});engines.forEach(function(e){light('[data-id="'+e+'"]')});goals.forEach(function(g){light('[data-id="'+g+'"]')});auds.forEach(function(u){light('[data-id="'+u+'"]')});depts.forEach(function(d){light('[data-id="'+d+'"]')});var el=document.querySelector('[data-id="'+id+'"]');var label=el?el.textContent:'';stat.innerHTML='<strong>'+label+'</strong> \u2192 '+atoms.length+' atom'+(atoms.length!==1?'s':'')+', '+goals.size+' goal'+(goals.size!==1?'s':'')+', '+auds.size+' audience'+(auds.size!==1?'s':'')+', '+depts.size+' dept'+(depts.size!==1?'s':'')}
+</script>
+</body>
+</html>
